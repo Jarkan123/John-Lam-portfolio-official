@@ -1,26 +1,25 @@
 import React from 'react';
 import Hero from '../components/Hero';
 import Marquee from '../components/Marquee';
-import Portfolio from '../components/Portfolio';
+import PortfolioTeaser from '../components/PortfolioTeaser';
 import Brands from '../components/Brands';
 import Testimonials from '../components/Testimonials';
 import Services from '../components/Services';
 import Belief from '../components/Belief';
 import Contact from '../components/Contact';
-import type { ProjectKey } from '../types';
 
 interface HomeProps {
-    onOpenProject: (key: ProjectKey) => void;
     isLoading: boolean;
     onOpenDiscoveryModal: () => void;
+    onNavigate: (path: string, sectionId?: string) => void;
 }
 
-const Home: React.FC<HomeProps> = ({ onOpenProject, isLoading, onOpenDiscoveryModal }) => {
+const Home: React.FC<HomeProps> = ({ isLoading, onOpenDiscoveryModal, onNavigate }) => {
     return (
         <main className="w-full max-w-[1920px] mx-auto border-x border-black/5 dark:border-white/5 bg-white dark:bg-dark-900 transition-colors duration-500">
             <Hero isLoading={isLoading} />
             <Marquee />
-            <Portfolio onOpenProject={onOpenProject} />
+            <PortfolioTeaser onOpen={() => onNavigate('/portfolio')} />
             <Brands />
             <Testimonials />
             <Services onOpenDiscoveryModal={onOpenDiscoveryModal} />

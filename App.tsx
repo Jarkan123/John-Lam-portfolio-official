@@ -6,6 +6,7 @@ import ProjectOverlay from './components/ProjectOverlay';
 import Toast from './components/Toast';
 import Intro from './components/Intro';
 import Home from './pages/Home';
+import PortfolioPage from './pages/PortfolioPage';
 import DiscoveryCallModal from './components/DiscoveryCallModal';
 import Lightbox from './components/Lightbox';
 import { UI, useLang } from './i18n';
@@ -21,6 +22,12 @@ declare global {
     }
 }
 
+/** /portfolio, /du-an and the old /archive all open the Portfolio page. */
+const normalizePath = (pathname: string) => {
+    const p = pathname.replace(/\/+$/, '').toLowerCase();
+    return ['/portfolio', '/du-an', '/archive'].includes(p) ? '/portfolio' : '/';
+};
+
 const App: React.FC = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -31,6 +38,17 @@ const App: React.FC = () => {
 
     const { projects } = useProjects();
     const { tr } = useLang();
+    const [path, setPath] = useState(() => normalizePath(window.location.pathname));
+
+    useEffect(() => {
+        const onPop = () => setPath(normalizePath(window.location.pathname));
+        window.addEventListener('popstate', onPop);
+        return () => window.removeEventListener('popstate', onPop);
+    }, []);
+
+    useEffect(() => {
+        document.title = path === '/portfolio' ? tr(UI.portfolio.pageTitle) : 'John Lam | Digital Growth Marketing';
+    }, [path, tr]);
 
     useEffect(() => {
         const timer = setTimeout(() => setIsLoading(false), 2800);
@@ -90,31 +108,28 @@ const App: React.FC = () => {
     }, []);
     const closeLightbox = useCallback(() => setLightboxState(null), []);
 
-    const goHome = useCallback(() => {
-        if (window.location.pathname !== '/') {
-            window.history.pushState({}, '', '/' + window.location.search);
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, []);
-
     const scrollToSection = useCallback((sectionId: string) => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            element.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, []);
 
-    // Old /archive and /portfolio links land on the Portfolio grid.
-    useEffect(() => {
-        if (isLoading) return;
-        const path = window.location.pathname.replace(/\/$/, '');
-        if (path === '/archive' || path === '/portfolio') {
-            scrollToSection('portfolio');
+    /** Go to a page (keeps ?lang=), then optionally scroll to a section on it. */
+    const navigate = useCallback((to: string, sectionId?: string) => {
+        const target = normalizePath(to);
+        if (target !== normalizePath(window.location.pathname)) {
+            window.history.pushState({}, '', target + window.location.search);
+            setPath(target);
+            setActiveProject(null);
+            if (sectionId) {
+                setTimeout(() => scrollToSection(sectionId), 80);
+            } else {
+                window.scrollTo({ top: 0 });
+            }
+        } else if (sectionId) {
+            scrollToSection(sectionId);
+        } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-    }, [isLoading, scrollToSection]);
+    }, [scrollToSection]);
 
     return (
         <>
@@ -122,11 +137,15 @@ const App: React.FC = () => {
             <div className={`bg-white dark:bg-dark-900 text-black dark:text-light-100 transition-opacity duration-1000 w-full selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black ${isLoading ? 'opacity-0' : 'opacity-100'}`}>
                 <NoiseOverlay />
                 <Toast message={toastMessage} />
-                <Header onToggleTheme={toggleTheme} theme={theme} onGoHome={goHome} onScrollToSection={scrollToSection} />
+                <Header onToggleTheme={toggleTheme} theme={theme} onNavigate={navigate} />
                 <ProjectOverlay project={activeProject ? projects[activeProject] : null} onClose={closeProject} onOpenLightbox={openLightbox} />
                 <DiscoveryCallModal isOpen={isDiscoveryModalOpen} onClose={closeDiscoveryModal} />
 
-                <Home onOpenProject={openProject} isLoading={isLoading} onOpenDiscoveryModal={openDiscoveryModal} />
+                {path === '/portfolio' ? (
+                    <PortfolioPage onOpenProject={openProject} onOpenDiscoveryModal={openDiscoveryModal} />
+                ) : (
+                    <Home isLoading={isLoading} onOpenDiscoveryModal={openDiscoveryModal} onNavigate={navigate} />
+                )}
 
                 <Footer />
             </div>

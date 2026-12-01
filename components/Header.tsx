@@ -5,8 +5,7 @@ import { UI, useLang, type Lang } from '../i18n';
 interface HeaderProps {
     onToggleTheme: () => void;
     theme: 'light' | 'dark';
-    onGoHome: () => void;
-    onScrollToSection: (id: string) => void;
+    onNavigate: (path: string, sectionId?: string) => void;
 }
 
 /** VI | EN switch. The active language is filled in. */
@@ -38,20 +37,22 @@ const LangSwitch: React.FC<{ className?: string }> = ({ className = '' }) => {
     );
 };
 
-const Header: React.FC<HeaderProps> = ({ onToggleTheme, theme, onGoHome, onScrollToSection }) => {
+const Header: React.FC<HeaderProps> = ({ onToggleTheme, theme, onNavigate }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const { tr } = useLang();
 
     const navItems = [
-        { label: tr(UI.nav.portfolio), id: 'portfolio' },
+        { label: tr(UI.nav.portfolio), id: '' },
         { label: tr(UI.nav.clients), id: 'my-client' },
         { label: tr(UI.nav.services), id: 'service' },
         { label: tr(UI.nav.testimonials), id: 'testimonial' },
         { label: tr(UI.nav.contact), id: 'contact-us' },
     ];
 
+    // Portfolio is its own page; the rest are sections on the home page.
     const handleNavClick = (id: string) => {
-        onScrollToSection(id);
+        if (id) onNavigate('/', id);
+        else onNavigate('/portfolio');
         setIsMenuOpen(false);
     };
 
@@ -60,7 +61,7 @@ const Header: React.FC<HeaderProps> = ({ onToggleTheme, theme, onGoHome, onScrol
             <div className="flex items-center justify-between h-16 md:h-20 px-6 md:px-12 max-w-[1920px] mx-auto">
                 {/* Logo */}
                 <div className="flex-shrink-0">
-                    <a href="/" onClick={(e) => { e.preventDefault(); onGoHome(); }} className="flex items-center gap-3 group">
+                    <a href="/" onClick={(e) => { e.preventDefault(); onNavigate('/'); }} className="flex items-center gap-3 group">
                         <div className="w-8 h-8 md:w-10 md:h-10 bg-black dark:bg-white rounded-lg flex items-center justify-center transition-transform group-hover:scale-95">
                             <span className="font-display text-sm md:text-base font-bold text-white dark:text-black">JL</span>
                         </div>
@@ -75,7 +76,7 @@ const Header: React.FC<HeaderProps> = ({ onToggleTheme, theme, onGoHome, onScrol
                 <div className="hidden lg:flex items-center gap-1 bg-black/[0.03] dark:bg-white/[0.03] p-1 rounded-full border border-black/5 dark:border-white/5">
                     {navItems.map((item) => (
                         <button
-                            key={item.id}
+                            key={item.id || 'portfolio'}
                             onClick={() => handleNavClick(item.id)}
                             className="px-5 py-2.5 text-[10px] uppercase tracking-widest font-bold text-black/50 dark:text-white/50 hover:text-white hover:bg-black dark:hover:text-black dark:hover:bg-white rounded-full transition-all duration-300"
                         >
@@ -110,7 +111,7 @@ const Header: React.FC<HeaderProps> = ({ onToggleTheme, theme, onGoHome, onScrol
             <div className={`fixed inset-0 bg-white dark:bg-dark-900 z-[105] flex flex-col items-center justify-center gap-8 transition-all duration-500 ease-custom ${isMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'}`}>
                 {navItems.map((item, index) => (
                     <button
-                        key={item.id}
+                        key={item.id || 'portfolio'}
                         onClick={() => handleNavClick(item.id)}
                         className="text-4xl font-display uppercase tracking-tighter font-bold text-black dark:text-white hover:opacity-50 transition-all"
                         style={{ transitionDelay: `${index * 100}ms` }}

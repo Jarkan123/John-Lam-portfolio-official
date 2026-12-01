@@ -6,6 +6,8 @@ import type { PortfolioFilter, Project, ProjectKey } from '../types';
 
 interface PortfolioProps {
     onOpenProject: (key: ProjectKey) => void;
+    /** On its own page the title is the page's h1. */
+    asPage?: boolean;
 }
 
 type FilterKey = 'all' | PortfolioFilter;
@@ -59,7 +61,8 @@ const PortfolioCard: React.FC<{ project: Project; index: number; onOpen: () => v
     );
 };
 
-const Portfolio: React.FC<PortfolioProps> = ({ onOpenProject }) => {
+const Portfolio: React.FC<PortfolioProps> = ({ onOpenProject, asPage = false }) => {
+    const Heading = asPage ? 'h1' : 'h2';
     const { projects } = useProjects();
     const { tr } = useLang();
     const [filter, setFilter] = useState<FilterKey>('all');
@@ -82,10 +85,10 @@ const Portfolio: React.FC<PortfolioProps> = ({ onOpenProject }) => {
             <div className="px-6 md:px-12 pt-20 md:pt-32 pb-12 md:pb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-10">
                 <div className="space-y-6">
                     <span className="text-[10px] uppercase tracking-[0.3em] opacity-60 font-bold block">{tr(UI.portfolio.eyebrow)}</span>
-                    <h2 className="font-display text-5xl md:text-7xl lg:text-8xl uppercase tracking-tighter leading-[0.9] max-w-4xl">
+                    <Heading className="font-display text-5xl md:text-7xl lg:text-8xl uppercase tracking-tighter leading-[0.9] max-w-4xl">
                         {tr(UI.portfolio.title1)} <br />
                         <span className="text-black/30 dark:text-white/30">{tr(UI.portfolio.title2)}</span>
-                    </h2>
+                    </Heading>
                 </div>
             </div>
 

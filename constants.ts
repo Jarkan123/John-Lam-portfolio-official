@@ -7,7 +7,7 @@ import type { Project, ProjectKey } from './types';
 export const PROJECTS: Record<ProjectKey, Project> = {
     gomedia: {
         key: 'gomedia',
-        title: { vi: 'Tìm khách bất động sản quy mô lớn', en: 'Real Estate Lead Gen at Scale' },
+        title: { vi: 'Chiến dịch tìm khách bất động sản quy mô lớn', en: 'Real Estate Lead Generation Campaign at Scale' },
         client: { vi: 'GoMedia', en: 'GoMedia' },
         cat: { vi: 'Bất động sản · Meta Ads', en: 'Real estate · Meta ads' },
         year: '2026',
@@ -41,7 +41,7 @@ export const PROJECTS: Record<ProjectKey, Project> = {
     },
     b2bSaas: {
         key: 'b2bSaas',
-        title: { vi: 'Tìm khách B2B SaaS ra lịch hẹn sale', en: 'B2B SaaS Lead Gen That Books Sales Calls' },
+        title: { vi: 'Chiến dịch tìm khách và chuyển đổi khách B2B SaaS ra lịch hẹn sale', en: 'B2B SaaS Lead Generation and Conversion Campaign to Booked Sales Calls' },
         client: { vi: 'Khách hàng bảo mật', en: 'Confidential client' },
         cat: { vi: 'B2B SaaS · Meta Ads + Automation', en: 'B2B SaaS · Meta ads + automation' },
         year: '2026',
@@ -74,7 +74,7 @@ export const PROJECTS: Record<ProjectKey, Project> = {
     },
     fasciaKappa: {
         key: 'fasciaKappa',
-        title: { vi: 'Video quảng cáo buổi khám đầu tiên', en: 'First-Visit Video Ad' },
+        title: { vi: 'Chiến dịch video quảng cáo buổi khám', en: 'Clinic Visit Video Ad Campaign' },
         client: { vi: 'Fascia Kappa Physio Hanoi', en: 'Fascia Kappa Physio Hanoi' },
         cat: { vi: 'Phòng khám vật lý trị liệu · Video', en: 'Physio clinic · Video ad' },
         year: '2026',
@@ -102,7 +102,7 @@ export const PROJECTS: Record<ProjectKey, Project> = {
     },
     masaOneHyrox: {
         key: 'masaOneHyrox',
-        title: { vi: 'Ra mắt câu lạc bộ HYROX', en: 'HYROX Club Launch' },
+        title: { vi: 'Chiến dịch ra mắt câu lạc bộ HYROX', en: 'HYROX Club Launch Campaign' },
         client: { vi: 'MASA ONE HYROX CLUB', en: 'MASA ONE HYROX CLUB' },
         cat: { vi: 'Phòng tập · Poster + video', en: 'Fitness club · Poster + video' },
         year: '2026',
@@ -132,7 +132,7 @@ export const PROJECTS: Record<ProjectKey, Project> = {
     },
     o2h2o: {
         key: 'o2h2o',
-        title: { vi: 'O2H2O Vietnam', en: 'O2H2O Vietnam' },
+        title: { vi: 'Chiến dịch khai trương thương hiệu du thuyền và chuyên cơ tại Việt Nam', en: 'Yacht and Private Jet Brand Launch Campaign in Vietnam' },
         client: { vi: 'O2H2O', en: 'O2H2O' },
         cat: { vi: 'Thương hiệu du thuyền & chuyên cơ cao cấp', en: 'Luxury Yacht & Private Jet Brand' },
         year: '2025',

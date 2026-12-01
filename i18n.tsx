@@ -111,6 +111,9 @@ export const UI = {
         title1: { vi: 'Case study', en: 'Featured' },
         title2: { vi: 'nổi bật.', en: 'Case studies.' },
         view: { vi: 'Xem dự án', en: 'View project' },
+        viewAll: { vi: 'Xem toàn bộ dự án', en: 'View all projects' },
+        pageTitle: { vi: 'Dự án | John Lam', en: 'Portfolio | John Lam' },
+        backHome: { vi: 'Trang chủ', en: 'Home' },
         video: { vi: 'Video', en: 'Video' },
         filters: {
             all: { vi: 'Tất cả', en: 'All' },
@@ -122,9 +125,7 @@ export const UI = {
     },
     brands: { title: { vi: 'Được các thương hiệu lớn tin chọn', en: 'Trusted by the best' } },
     testimonials: {
-        eyebrow: { vi: 'Đánh giá từ khách hàng cũ', en: 'Testimonial from past client' },
-        title1: { vi: 'Phản hồi', en: 'Trusted' },
-        title2: { vi: 'đáng tin.', en: 'Feedback.' },
+        title: { vi: 'Đánh giá từ khách hàng', en: 'Client testimonials' },
     },
     services: {
         eyebrow: { vi: 'Dịch vụ', en: 'Services' },

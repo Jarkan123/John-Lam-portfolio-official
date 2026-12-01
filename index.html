@@ -105,6 +105,16 @@
             backface-visibility: hidden;
         }
         
+        .animate-marquee-reverse {
+            display: flex;
+            animation: marquee 60s linear infinite reverse;
+            will-change: transform;
+        }
+        .animate-marquee-slow { animation-duration: 70s; }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-marquee, .animate-marquee-reverse { animation: none; }
+        }
+
         .reveal-text { overflow: hidden; display: block; }
         .reveal-inner { 
             display: block; 
