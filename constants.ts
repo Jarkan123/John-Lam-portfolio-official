@@ -2,7 +2,6 @@ import type { Project, ProjectKey } from './types';
 
 /**
  * All projects, in the order the Portfolio grid shows them.
- * `featured: true` also puts a project in the big slider at the top.
  * Images for new projects go in /public/portfolio and are referenced as "/portfolio/<file>".
  */
 export const PROJECTS: Record<ProjectKey, Project> = {
@@ -11,19 +10,20 @@ export const PROJECTS: Record<ProjectKey, Project> = {
         title: { vi: 'Tìm khách bất động sản quy mô lớn', en: 'Real Estate Lead Gen at Scale' },
         client: { vi: 'GoMedia', en: 'GoMedia' },
         cat: { vi: 'Bất động sản · Meta Ads', en: 'Real estate · Meta ads' },
-        year: '2025',
+        year: '2026',
         filter: 'ads',
-        headline: { num: '~$22', unit: { vi: 'mỗi lead', en: 'per lead' } },
+        headline: { num: '−27%', unit: { vi: 'chi phí mỗi lead, xuống còn ~$22', en: 'cost per lead, down to ~$22' } },
         impactStatement: {
-            vi: '1.240+ lead trong 1 tháng cho hơn 80 dự án mở bán',
-            en: '1,240+ leads in one month across 80+ property launches',
+            vi: 'Giảm 27% chi phí mỗi lead, từ ~$30 xuống còn ~$22, với 1.240+ lead trong 1 tháng',
+            en: 'Cost per lead down 27%, from ~$30 to ~$22, with 1,240+ leads in one month',
         },
         desc: {
             vi: 'Cùng GoMedia, mình chạy tìm khách cho một doanh nghiệp bất động sản mở bán hàng chục dự án cùng lúc, cần lead mua và lead bán đã lọc cho từng dự án. Mình chạy hơn 260 chiến dịch Meta trên form và landing page có Pixel + CAPI. Mọi lead tự vào GoHighLevel, được gắn tag theo nguồn, dự án và khu vực, rồi một chatbot WhatsApp hỏi và lọc lead trong khoảng 2 phút trước khi chuyển cho sale.',
             en: 'With GoMedia, I ran lead generation for a real estate business launching dozens of projects at once, each needing qualified buyer and seller leads. I ran 260+ Meta campaigns on lead forms and landing pages with Pixel + CAPI. Every lead lands in GoHighLevel tagged by source, project and location, and a WhatsApp chatbot qualifies it in about 2 minutes before it reaches an agent.',
         },
         measuredImpact: [
-            { vi: 'Trung bình ~$22 mỗi lead trên $27,7K ngân sách trong 1 tháng', en: '~$22 average cost per lead on $27.7K of spend in one month' },
+            { vi: 'Giảm 27% chi phí mỗi lead: từ ~$30 xuống còn ~$22', en: 'Cost per lead down 27%: from ~$30 to ~$22' },
+            { vi: '1.240+ lead trong 1 tháng với $27,7K ngân sách', en: '1,240+ leads in one month on $27.7K of spend' },
             { vi: 'Một chiến dịch ra 717 lead, $19,38 mỗi lead', en: '717 leads from one campaign at $19.38 each' },
             { vi: 'Hơn 260 chiến dịch cho hơn 80 dự án', en: '260+ campaigns across 80+ property launches' },
             { vi: 'Lead được chatbot lọc trong khoảng 2 phút, không nhập tay', en: 'Leads qualified by chatbot in about 2 minutes, no manual entry' },
@@ -48,18 +48,18 @@ export const PROJECTS: Record<ProjectKey, Project> = {
         filter: 'auto',
         headline: { num: '−68%', unit: { vi: 'chi phí mỗi lead', en: 'cost per lead' } },
         impactStatement: {
-            vi: 'Chi phí mỗi lead từ $89,55 xuống $28,84, số lead gấp khoảng 2,6 lần',
-            en: 'Cost per lead from $89.55 to $28.84, with about 2.6x more leads',
+            vi: 'Lead tăng khoảng 2,6 lần (từ ~35 lên ~92) và có 168 cuộc hẹn sale được đặt',
+            en: 'Leads up about 2.6x (from ~35 to ~92) and 168 sales calls booked',
         },
         desc: {
             vi: 'Một công ty phần mềm B2B đang trả quá nhiều cho mỗi lead. Mình dùng Zapier đẩy mọi lead từ Meta vào bảng chấm điểm và GoHighLevel. Lead đạt chuẩn được gửi ngược về Meta qua CAPI để Meta tối ưu theo chất lượng, không chỉ theo số form. Bot WhatsApp trả lời ngay, chuỗi chăm sóc 30 ngày giữ lead ấm đến buổi gọi với sale.',
             en: 'A B2B software company was paying too much per lead. Zapier now sends every Meta lead to a scoring sheet and GoHighLevel. Qualified leads go back to Meta through CAPI, so it optimises for quality, not just form fills. A WhatsApp bot replies instantly and a 30-day drip keeps leads warm until the sales call.',
         },
         measuredImpact: [
-            { vi: 'Chi phí mỗi lead giảm 68%: $89,55 xuống $28,84', en: 'Cost per lead down 68%: $89.55 to $28.84' },
-            { vi: 'Số lead gấp khoảng 2,6 lần với ngân sách ít hơn 15%', en: 'About 2.6x more leads on 15% less ad spend' },
-            { vi: 'Tỷ lệ lead đạt chuẩn từ 46% lên 80%', en: 'Qualified rate up from 46% to 80%' },
-            { vi: '124 cuộc hẹn sale khách đã đến', en: '124 sales appointments that showed up' },
+            { vi: 'Chi phí mỗi lead giảm 68%: từ $89,55 xuống còn $28,84', en: 'Cost per lead down 68%: from $89.55 to $28.84' },
+            { vi: 'Lead tăng khoảng 2,6 lần (từ ~35 lên ~92) với ngân sách ít hơn 15%', en: 'Leads up about 2.6x (from ~35 to ~92) on 15% less ad spend' },
+            { vi: '168 cuộc hẹn sale được đặt, 76% khách đến đúng hẹn', en: '168 sales calls booked, with a 76% show rate' },
+            { vi: 'Tỷ lệ lead đạt chuẩn tăng từ 46% lên 80%', en: 'Qualified rate up from 46% to 80%' },
         ],
         tags: ['Meta Lead Ads', 'Zapier', 'Google Sheets', 'CAPI', 'GoHighLevel', 'WhatsApp'],
         coverImg: '/portfolio/b2b-cover.webp',
@@ -72,6 +72,62 @@ export const PROJECTS: Record<ProjectKey, Project> = {
             { imageUrl: '/portfolio/b2b-5-appointments.webp', description: { vi: 'Theo dõi đến tận cuộc hẹn khách đã đến.', en: 'Tracked all the way to a showed appointment.' } },
         ],
     },
+    fasciaKappa: {
+        key: 'fasciaKappa',
+        title: { vi: 'Video quảng cáo buổi khám đầu tiên', en: 'First-Visit Video Ad' },
+        client: { vi: 'Fascia Kappa Physio Hanoi', en: 'Fascia Kappa Physio Hanoi' },
+        cat: { vi: 'Phòng khám vật lý trị liệu · Video', en: 'Physio clinic · Video ad' },
+        year: '2026',
+        filter: 'video',
+        headline: { num: '190K', unit: { vi: 'ưu đãi buổi đầu (từ 875K)', en: 'first-visit offer (from 875K)' } },
+        impactStatement: {
+            vi: 'Video dọc cho Meta, dựng từ footage thật tại phòng khám',
+            en: 'Vertical Meta video built from real footage at the clinic',
+        },
+        desc: {
+            vi: 'Fascia Kappa là chuỗi phòng khám giải phóng cơ – mạc từ Nhật Bản, có chi nhánh tại Hà Nội. Mình viết kịch bản, lồng tiếng và dựng video từ footage thật tại phòng khám, chữ chạy theo từng lời thoại, để làm nổi bật ưu đãi buổi khám đầu tiên: 875.000đ còn 190.000đ.',
+            en: 'Fascia Kappa is a Japanese myofascial-release clinic chain with a branch in Hanoi. I wrote the script, produced the voice-over and edited the video from real clinic footage, with on-screen text timed to every line, to push the first-visit offer: 875,000 VND down to 190,000 VND.',
+        },
+        measuredImpact: [
+            { vi: 'Kịch bản mở đầu bằng nỗi đau, lợi ích đặt trước', en: 'Script opens on the pain point, benefit first' },
+            { vi: 'Chữ động theo từng từ, đồng bộ với lồng tiếng', en: 'Kinetic text on every word, synced to the voice-over' },
+            { vi: 'Thẻ giá nổi bật ưu đãi 190.000đ', en: 'Price card that makes the 190,000 VND offer stand out' },
+        ],
+        tags: ['Scriptwriting', 'Voice-over', 'Video editing', 'Kinetic typography', 'Meta ads creative'],
+        coverImg: '/portfolio/fascia-kappa-video-poster.webp',
+        coverPosition: 'top',
+        video: { src: '/portfolio/fascia-kappa-video.mp4', poster: '/portfolio/fascia-kappa-video-poster.webp' },
+        socialMediaUrl: 'https://www.facebook.com/p/Fascia-Kappa-Physio-Hanoi-61555823161065/',
+    },
+    masaOneHyrox: {
+        key: 'masaOneHyrox',
+        title: { vi: 'Ra mắt câu lạc bộ HYROX', en: 'HYROX Club Launch' },
+        client: { vi: 'MASA ONE HYROX CLUB', en: 'MASA ONE HYROX CLUB' },
+        cat: { vi: 'Phòng tập · Poster + video', en: 'Fitness club · Poster + video' },
+        year: '2026',
+        filter: 'video',
+        headline: { num: '35s', unit: { vi: 'video ra mắt + poster', en: 'launch video + poster' } },
+        impactStatement: {
+            vi: 'Poster và video dọc ra mắt câu lạc bộ HYROX tập theo chuẩn Nhật Bản tại Hà Nội',
+            en: 'Poster and vertical launch video for a Japanese-standard HYROX club in Hanoi',
+        },
+        desc: {
+            vi: 'MASA ONE mở câu lạc bộ HYROX, đối tác chính thức, tập theo chuẩn Nhật Bản tại Hà Nội. Mình làm poster 4:5 và video dọc 35 giây: giá đặt lên đầu, chứng chỉ HYROX của huấn luyện viên, 8 trạm HYROX bằng footage thật tại phòng tập, kết thúc bằng mã QR đặt lịch.',
+            en: 'MASA ONE launched an official-partner HYROX club in Hanoi, trained to a Japanese standard. I made a 4:5 poster and a 35-second vertical video: price up front, the coaches’ HYROX certificates, the 8 HYROX stations shot at the gym, and a QR code to book at the end.',
+        },
+        measuredImpact: [
+            { vi: 'Giá 400.000đ/buổi đặt ngay đầu video', en: '400,000 VND per session shown up front' },
+            { vi: 'Chứng chỉ HYROX của huấn luyện viên làm bằng chứng', en: 'Coaches’ HYROX certificates as proof' },
+            { vi: 'Poster và video cùng một bộ nhận diện', en: 'Poster and video share one look' },
+        ],
+        tags: ['Poster design', 'Scriptwriting', 'Voice-over', 'Video editing', 'Meta ads creative'],
+        coverImg: '/portfolio/masa-one-hyrox-poster.webp',
+        coverPosition: 'top',
+        video: { src: '/portfolio/masa-one-hyrox-video.mp4', poster: '/portfolio/masa-one-hyrox-video-poster.webp' },
+        gallery: [
+            { imageUrl: '/portfolio/masa-one-hyrox-poster.webp', description: { vi: 'Poster 4:5 cho Facebook và Instagram.', en: '4:5 poster for Facebook and Instagram feeds.' } },
+        ],
+    },
     o2h2o: {
         key: 'o2h2o',
         title: { vi: 'O2H2O Vietnam', en: 'O2H2O Vietnam' },
@@ -79,7 +135,6 @@ export const PROJECTS: Record<ProjectKey, Project> = {
         cat: { vi: 'Thương hiệu du thuyền & chuyên cơ cao cấp', en: 'Luxury Yacht & Private Jet Brand' },
         year: '2025',
         filter: 'web',
-        featured: true,
         headline: { num: '3x', unit: { vi: 'booking trong 90 ngày', en: 'bookings in 90 days' } },
         impactStatement: {
             vi: 'Booking tăng gấp 3 và mở thành công thị trường mới',
@@ -124,7 +179,6 @@ export const PROJECTS: Record<ProjectKey, Project> = {
         cat: { vi: 'Website tạp chí cao cấp', en: 'Luxury Editorial Website' },
         year: '2024',
         filter: 'web',
-        featured: true,
         headline: { num: '30', unit: { vi: 'ngày để ra mắt', en: 'days to launch' } },
         impactStatement: {
             vi: 'Thiết kế và ra mắt trọn website tạp chí trong 30 ngày',

@@ -28,9 +28,9 @@ export interface Project {
     filter: PortfolioFilter;
     /** The one number the Portfolio card leads with. */
     headline: { num: string; unit: L };
-    /** Shown in the big "Featured case studies" slider. */
-    featured?: boolean;
     coverImg: string;
+    /** 'top' for tall covers (posters, video frames) so the top stays in view. */
+    coverPosition?: 'top' | 'center';
     /** Photo behind the popup title. Leave empty for slide-based cases: the popup uses a plain header. */
     heroImg?: string;
     detailImg?: string;

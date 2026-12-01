@@ -24,7 +24,7 @@ const PortfolioCard: React.FC<{ project: Project; index: number; onOpen: () => v
                     src={project.coverImg}
                     alt={tr(project.title)}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-[1.5s] ease-custom group-hover:scale-105"
+                    className={`w-full h-full object-cover ${project.coverPosition === 'top' ? 'object-top' : 'object-center'} transition-transform duration-[1.5s] ease-custom group-hover:scale-105`}
                 />
                 {project.video && (
                     <span className="absolute top-4 left-4 flex items-center gap-2 bg-black/60 backdrop-blur-md text-white px-3 py-1.5 rounded-full text-[9px] uppercase tracking-[0.2em] font-bold">
@@ -86,14 +86,6 @@ const Portfolio: React.FC<PortfolioProps> = ({ onOpenProject }) => {
                         {tr(UI.portfolio.title1)} <br />
                         <span className="text-black/30 dark:text-white/30">{tr(UI.portfolio.title2)}</span>
                     </h2>
-                </div>
-                <div className="max-w-sm space-y-4">
-                    <p className="text-sm md:text-base text-black/60 dark:text-white/60 font-light leading-relaxed">
-                        {tr(UI.portfolio.intro)}
-                    </p>
-                    <span className="block text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">
-                        {all.length} {tr(UI.portfolio.count)}
-                    </span>
                 </div>
             </div>
 

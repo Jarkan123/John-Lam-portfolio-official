@@ -106,25 +106,10 @@ export const UI = {
         vi: ['Chiến lược', 'Thiết kế', 'Phát triển', 'Hiệu suất'],
         en: ['Strategy', 'Design', 'Development', 'Performance'],
     },
-    featured: {
+    portfolio: {
         eyebrow: { vi: 'Dự án chọn lọc', en: 'Selected work' },
         title1: { vi: 'Case study', en: 'Featured' },
         title2: { vi: 'nổi bật.', en: 'Case studies.' },
-        caseStudy: { vi: 'Xem case study', en: 'Case study' },
-        next: { vi: 'Case tiếp theo', en: 'Next case' },
-        wins: { vi: 'Kết quả đo được', en: 'Performance wins' },
-        prev: { vi: 'Dự án trước', en: 'Previous project' },
-        nextAria: { vi: 'Dự án tiếp theo', en: 'Next project' },
-    },
-    portfolio: {
-        eyebrow: { vi: 'Portfolio', en: 'Portfolio' },
-        title1: { vi: 'Toàn bộ dự án.', en: 'All work.' },
-        title2: { vi: 'Số liệu thật.', en: 'Real numbers.' },
-        intro: {
-            vi: 'Mỗi dự án ghi rõ vấn đề, mình đã làm gì và kết quả đo được. Bấm vào để xem chi tiết.',
-            en: 'Each project shows the problem, what I did and what changed. Click one to see the details.',
-        },
-        count: { vi: 'dự án', en: 'projects' },
         view: { vi: 'Xem dự án', en: 'View project' },
         video: { vi: 'Video', en: 'Video' },
         filters: {
