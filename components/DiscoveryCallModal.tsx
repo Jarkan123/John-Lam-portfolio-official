@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Icon from './Icon';
+import { UI, useLang } from '../i18n';
 
 interface DiscoveryCallModalProps {
     isOpen: boolean;
@@ -8,6 +9,7 @@ interface DiscoveryCallModalProps {
 }
 
 const DiscoveryCallModal: React.FC<DiscoveryCallModalProps> = ({ isOpen, onClose }) => {
+    const { tr } = useLang();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [error, setError] = useState('');
@@ -59,10 +61,10 @@ const DiscoveryCallModal: React.FC<DiscoveryCallModalProps> = ({ isOpen, onClose
             if (response.ok) {
                 setIsSuccess(true);
             } else {
-                setError('There was an error. Please try again.');
+                setError(tr(UI.contact.error));
             }
         } catch (error) {
-            setError('An error occurred. Please check your connection.');
+            setError(tr(UI.contact.networkError));
         } finally {
             setIsSubmitting(false);
         }
@@ -87,29 +89,29 @@ const DiscoveryCallModal: React.FC<DiscoveryCallModalProps> = ({ isOpen, onClose
                     </button>
 
                     <div className={`p-8 md:p-12 transition-opacity duration-300 ${isSuccess ? 'opacity-0 pointer-events-none hidden' : 'opacity-100'}`}>
-                        <h2 id="modal-title" className="font-display text-3xl uppercase tracking-tighter mb-2 text-black dark:text-white">Book a Discovery Call</h2>
-                        <p className="text-sm text-black/60 dark:text-white/60 mb-8">Fill out the form below and I'll get back to you to schedule a call.</p>
+                        <h2 id="modal-title" className="font-display text-3xl uppercase tracking-tighter mb-2 text-black dark:text-white">{tr(UI.modal.title)}</h2>
+                        <p className="text-sm text-black/60 dark:text-white/60 mb-8">{tr(UI.modal.intro)}</p>
                         
                         <form id="discovery-call-form" onSubmit={handleSubmit} className="space-y-8">
                             <input type="hidden" name="_subject" value="New Discovery Call Request!" />
                             
                             <div className="relative z-0 w-full group">
                                 <input type="text" name="name" id="modal-name" className="block py-2.5 px-0 w-full text-base bg-transparent border-0 border-b border-black/20 dark:border-white/20 appearance-none text-black dark:text-white focus:outline-none focus:ring-0 focus:border-black dark:focus:border-white peer font-light" placeholder=" " required />
-                                <label htmlFor="modal-name" className="peer-focus:font-medium absolute text-base text-black/40 dark:text-white/40 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-black dark:peer-focus:text-white peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Your Name</label>
+                                <label htmlFor="modal-name" className="peer-focus:font-medium absolute text-base text-black/40 dark:text-white/40 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-black dark:peer-focus:text-white peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">{tr(UI.contact.name)}</label>
                             </div>
                             <div className="relative z-0 w-full group">
                                 <input type="email" name="email" id="modal-email" className="block py-2.5 px-0 w-full text-base bg-transparent border-0 border-b border-black/20 dark:border-white/20 appearance-none text-black dark:text-white focus:outline-none focus:ring-0 focus:border-black dark:focus:border-white peer font-light" placeholder=" " required />
-                                <label htmlFor="modal-email" className="peer-focus:font-medium absolute text-base text-black/40 dark:text-white/40 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-black dark:peer-focus:text-white peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Email Address</label>
+                                <label htmlFor="modal-email" className="peer-focus:font-medium absolute text-base text-black/40 dark:text-white/40 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-black dark:peer-focus:text-white peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">{tr(UI.contact.email)}</label>
                             </div>
                             <div className="relative z-0 w-full group">
                                 <input type="text" name="message" id="modal-message" className="block py-2.5 px-0 w-full text-base bg-transparent border-0 border-b border-black/20 dark:border-white/20 appearance-none text-black dark:text-white focus:outline-none focus:ring-0 focus:border-black dark:focus:border-white peer font-light" placeholder=" " required />
-                                <label htmlFor="modal-message" className="peer-focus:font-medium absolute text-base text-black/40 dark:text-white/40 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-black dark:peer-focus:text-white peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Project Details</label>
+                                <label htmlFor="modal-message" className="peer-focus:font-medium absolute text-base text-black/40 dark:text-white/40 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-black dark:peer-focus:text-white peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">{tr(UI.contact.details)}</label>
                             </div>
 
                             {error && <p className="text-red-500 text-xs text-center !-mt-2">{error}</p>}
 
                             <button type="submit" disabled={isSubmitting} className="group w-full mt-4 inline-flex items-center justify-center gap-4 py-3 text-sm uppercase tracking-widest font-medium bg-black dark:bg-white text-white dark:text-black rounded-md hover:opacity-80 transition-opacity disabled:opacity-50">
-                                <span>{isSubmitting ? 'Submitting...' : 'Request a Call'}</span>
+                                <span>{isSubmitting ? tr(UI.modal.submitting) : tr(UI.modal.submit)}</span>
                             </button>
                         </form>
                     </div>
@@ -118,9 +120,9 @@ const DiscoveryCallModal: React.FC<DiscoveryCallModalProps> = ({ isOpen, onClose
                         <div className="w-16 h-16 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center mb-6 border border-emerald-500/20">
                             <Icon name="check" className="w-8 h-8" />
                         </div>
-                        <h3 className="font-display text-3xl uppercase tracking-tight mb-2 text-black dark:text-white">Request Sent</h3>
-                        <p className="text-black/60 dark:text-white/60 text-sm max-w-xs mb-8">Thank you! I'll get back to you shortly to finalize a time.</p>
-                        <button onClick={onClose} className="text-xs uppercase tracking-widest border-b border-current hover:opacity-50 transition-opacity pb-1 text-black dark:text-white">Close</button>
+                        <h3 className="font-display text-3xl uppercase tracking-tight mb-2 text-black dark:text-white">{tr(UI.modal.sent)}</h3>
+                        <p className="text-black/60 dark:text-white/60 text-sm max-w-xs mb-8">{tr(UI.modal.sentText)}</p>
+                        <button onClick={onClose} className="text-xs uppercase tracking-widest border-b border-current hover:opacity-50 transition-opacity pb-1 text-black dark:text-white">{tr(UI.modal.close)}</button>
                     </div>
                 </div>
             </div>

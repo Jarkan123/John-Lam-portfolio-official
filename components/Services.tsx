@@ -1,8 +1,10 @@
 
 import React from 'react';
 import Icon from './Icon';
+import { UI, useLang } from '../i18n';
 
 interface ServiceCardProps {
+    inquireLabel: string;
     num: string;
     icon: string;
     title: string;
@@ -12,7 +14,7 @@ interface ServiceCardProps {
     onInquire: () => void;
 }
 
-const ServiceCard: React.FC<ServiceCardProps> = ({ num, icon, title, description, image, isReversed = false, onInquire }) => (
+const ServiceCard: React.FC<ServiceCardProps> = ({ inquireLabel, num, icon, title, description, image, isReversed = false, onInquire }) => (
     <div className={`group relative overflow-hidden border-b border-black/5 dark:border-white/5 flex flex-col ${isReversed ? 'lg:flex-row-reverse' : 'lg:flex-row'}`}>
         
         <div className="absolute inset-0 bg-black dark:bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-custom z-0"></div>
@@ -49,7 +51,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ num, icon, title, description
                 onClick={onInquire}
                 className="flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 cursor-pointer w-fit"
             >
-                <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-white dark:text-black border-b border-current pb-1">Inquire for Strategy</span>
+                <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-white dark:text-black border-b border-current pb-1">{inquireLabel}</span>
                 <Icon name="arrow-right" className="w-4 h-4 text-white dark:text-black" />
             </button>
         </div>
@@ -61,19 +63,22 @@ interface ServicesProps {
 }
 
 const Services: React.FC<ServicesProps> = ({ onOpenDiscoveryModal }) => {
+    const { tr } = useLang();
+    const [s1, s2, s3] = UI.services.items;
+    const inquireLabel = tr(UI.services.inquire);
     return (
         <section id="service" className="bg-white dark:bg-dark-900 border-t border-black/5 dark:border-white/5 overflow-hidden">
             <div className="px-6 md:px-12 py-24 md:py-40 flex flex-col md:flex-row justify-between items-start md:items-end gap-12 max-w-[1920px] mx-auto">
                 <div className="space-y-6">
-                    <span className="text-[10px] uppercase tracking-[0.3em] opacity-60 font-bold block">Services</span>
+                    <span className="text-[10px] uppercase tracking-[0.3em] opacity-60 font-bold block">{tr(UI.services.eyebrow)}</span>
                     <h2 className="font-display text-5xl md:text-7xl lg:text-8xl uppercase tracking-tighter leading-[0.85] max-w-4xl text-black dark:text-white">
-                        Integrated <br />
-                        <span className="text-black/30 dark:text-white/30">Digital Marketing.</span>
+                        {tr(UI.services.title1)} <br />
+                        <span className="text-black/30 dark:text-white/30">{tr(UI.services.title2)}</span>
                     </h2>
                 </div>
                 <div className="max-w-md">
                     <p className="text-sm md:text-lg text-black/60 dark:text-white/60 font-light leading-relaxed mb-6">
-                        I build data-driven systems that bridge the gap between creative brand identity and measurable revenue performance.
+                        {tr(UI.services.intro)}
                     </p>
                     <div className="flex gap-4">
                         <div className="px-4 py-2 bg-black/5 dark:bg-white/5 rounded-full text-[9px] uppercase tracking-widest font-bold border border-black/5 dark:border-white/5 opacity-80">Fullstack Marketing</div>
@@ -86,33 +91,30 @@ const Services: React.FC<ServicesProps> = ({ onOpenDiscoveryModal }) => {
                 <ServiceCard
                     num="01"
                     icon="compass"
-                    title="Growth Strategy"
+                    title={tr(s1.title)}
+                    inquireLabel={inquireLabel}
                     image="https://i.ibb.co/VYsBsnC1/Ipad-mockup-1.png"
                     onInquire={onOpenDiscoveryModal}
-                    description={`Alignment is the key to scale.
-
-I help luxury brands define positioning, creative direction, and acquisition funnels — turning scattered marketing into a revenue-generating system.`}
+                    description={tr(s1.desc)}
                 />
                 <ServiceCard
                     num="02"
                     icon="bar-chart-2"
-                    title="Performance Ads"
+                    title={tr(s2.title)}
+                    inquireLabel={inquireLabel}
                     image="https://i.ibb.co/9mvPQFFN/performance-marketing-scaled.jpg"
                     isReversed={true}
                     onInquire={onOpenDiscoveryModal}
-                    description={`Ads are an investment, not a cost.
-
-I scale paid media systems for high-intent lead acquisition, focusing on revenue efficiency across Meta, Google, and LinkedIn Ads.`}
+                    description={tr(s2.desc)}
                 />
                 <ServiceCard
                     num="03"
                     icon="zap"
-                    title="AI & Automation"
+                    title={tr(s3.title)}
+                    inquireLabel={inquireLabel}
                     image="https://i.ibb.co/5gqky5dQ/cover-image-o-EE6-I0-XU-AI-support-jpeg-960x540-q85-crop-upscale.jpg"
                     onInquire={onOpenDiscoveryModal}
-                    description={`Leverage decides who wins.
-
-I build lightning-fast, SEO-optimized web systems and automation that removes friction from the sales cycle — from lead capture to final close.`}
+                    description={tr(s3.desc)}
                 />
             </div>
         </section>

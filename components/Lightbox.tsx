@@ -1,10 +1,10 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
-import type { GalleryImage } from '../types';
+import type { LightboxImage } from '../types';
 import Icon from './Icon';
 
 interface LightboxProps {
-    images: GalleryImage[];
+    images: LightboxImage[];
     startIndex: number;
     onClose: () => void;
 }

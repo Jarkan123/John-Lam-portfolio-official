@@ -1,6 +1,8 @@
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import Icon from './Icon';
+import { UI, useLang } from '../i18n';
+import type { L } from '../i18n';
 
 interface TestimonialCardProps {
     quote: string;
@@ -31,25 +33,35 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ quote, name, title })
     </div>
 );
 
-const testimonialsData = [
+const testimonialsData: { quote: L; name: string; title: L }[] = [
     {
-        quote: "John works fast and thinks clearly. He’s open to change, quick to test, and always focused on what actually helps the brand succeed.",
-        name: "Ms. Sassy Nguyen",
-        title: "Founder — S&S Sons"
+        quote: {
+            vi: 'John làm nhanh và nghĩ rõ ràng. Anh ấy cởi mở với thay đổi, thử nghiệm nhanh và luôn tập trung vào điều thật sự giúp thương hiệu đi lên.',
+            en: 'John works fast and thinks clearly. He’s open to change, quick to test, and always focused on what actually helps the brand succeed.',
+        },
+        name: 'Ms. Sassy Nguyen',
+        title: { vi: 'Founder — S&S Sons', en: 'Founder — S&S Sons' },
     },
     {
-        quote: "Working with John was a seamless experience. He understands brand integrity, respects long-term value, and builds systems that support both.",
-        name: "Ms. Anita Kwok",
-        title: "Representative — O2H2O"
+        quote: {
+            vi: 'Làm việc với John rất suôn sẻ. Anh ấy hiểu giá trị thương hiệu, tôn trọng giá trị lâu dài và xây hệ thống phục vụ được cả hai.',
+            en: 'Working with John was a seamless experience. He understands brand integrity, respects long-term value, and builds systems that support both.',
+        },
+        name: 'Ms. Anita Kwok',
+        title: { vi: 'Đại diện — O2H2O', en: 'Representative — O2H2O' },
     },
     {
-        quote: "The strategic insights and execution speed were game-changers. Our lead acquisition costs dropped by 40% within the first quarter.",
-        name: "Ms. Jade Pham",
-        title: "Regional Marketing Lead — GSK"
-    }
+        quote: {
+            vi: 'Góc nhìn chiến lược và tốc độ triển khai tạo ra khác biệt lớn. Chi phí tìm khách của chúng tôi giảm 40% ngay trong quý đầu.',
+            en: 'The strategic insights and execution speed were game-changers. Our lead acquisition costs dropped by 40% within the first quarter.',
+        },
+        name: 'Ms. Jade Pham',
+        title: { vi: 'Regional Marketing Lead — GSK', en: 'Regional Marketing Lead — GSK' },
+    },
 ];
 
 const Testimonials: React.FC = () => {
+    const { tr } = useLang();
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const [canScrollLeft, setCanScrollLeft] = useState(false);
     const [canScrollRight, setCanScrollRight] = useState(false);
@@ -92,9 +104,9 @@ const Testimonials: React.FC = () => {
             <div className="max-w-[1920px] mx-auto">
                 <div className="mb-16 md:mb-24 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
                     <div className="space-y-4 md:space-y-6">
-                        <span className="text-[10px] uppercase tracking-[0.3em] opacity-60 font-bold block">Testimonial from past client</span>
+                        <span className="text-[10px] uppercase tracking-[0.3em] opacity-60 font-bold block">{tr(UI.testimonials.eyebrow)}</span>
                         <h2 className="font-display text-4xl md:text-7xl lg:text-8xl uppercase tracking-tighter leading-[0.85] text-black dark:text-white">
-                            Trusted <br /><span className="text-black/30 dark:text-white/30">Feedback.</span>
+                            {tr(UI.testimonials.title1)} <br /><span className="text-black/30 dark:text-white/30">{tr(UI.testimonials.title2)}</span>
                         </h2>
                     </div>
                     <div className="flex items-center gap-3">
@@ -110,7 +122,7 @@ const Testimonials: React.FC = () => {
                 <div ref={scrollContainerRef} className="flex overflow-x-auto gap-4 md:gap-8 pb-12 hide-scrollbar -mx-6 px-6 md:-mx-12 md:px-12 snap-x">
                     {testimonialsData.map((testimonial, index) => (
                         <div key={index} className="flex-shrink-0 w-[90%] md:w-[60%] lg:w-[45%] xl:w-[35%] snap-start">
-                            <TestimonialCard {...testimonial} />
+                            <TestimonialCard quote={tr(testimonial.quote)} name={testimonial.name} title={tr(testimonial.title)} />
                         </div>
                     ))}
                 </div>

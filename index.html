@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="vi" class="scroll-smooth">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -84,6 +84,10 @@
         .dark ::-webkit-scrollbar-thumb { background: #333; }
         ::-webkit-scrollbar-thumb:hover { background: #999; }
         .dark ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* Vietnamese: give stacked accents on capitals room so they don't get clipped */
+        html[lang="vi"] .font-display { line-height: 1.08 !important; }
+        html[lang="vi"] .reveal-text { padding-top: 0.12em; margin-top: -0.12em; }
 
         /* Hide Scrollbar Utility */
         .hide-scrollbar::-webkit-scrollbar { display: none; }

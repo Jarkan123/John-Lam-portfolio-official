@@ -4,15 +4,16 @@ import type { ProjectKey } from '../types';
 import Icon from './Icon';
 import WorkCard from './WorkCard';
 import { useProjects } from '../hooks/useProjects';
+import { UI, useLang } from '../i18n';
 
 interface WorkProps {
     onOpenProject: (key: ProjectKey) => void;
-    onNavigate: (path: string) => void;
 }
 
-const Work: React.FC<WorkProps> = ({ onOpenProject, onNavigate }) => {
+const Work: React.FC<WorkProps> = ({ onOpenProject }) => {
     const { projects } = useProjects();
-    const featuredProjects = Object.keys(projects);
+    const { tr } = useLang();
+    const featuredProjects = Object.keys(projects).filter(key => projects[key].featured);
     const scrollRef = useRef<HTMLDivElement>(null);
     const [canScrollLeft, setCanScrollLeft] = useState(false);
     const [canScrollRight, setCanScrollRight] = useState(false);
@@ -66,13 +67,13 @@ const Work: React.FC<WorkProps> = ({ onOpenProject, onNavigate }) => {
     };
 
     return (
-        <section id="portfolio" className="bg-white dark:bg-dark-900 overflow-hidden">
+        <section id="featured" className="bg-white dark:bg-dark-900 overflow-hidden">
             <div className="px-6 md:px-12 py-20 md:py-32 flex flex-col md:flex-row justify-between items-start md:items-end gap-12 border-b border-black/5 dark:border-white/5">
                 <div className="space-y-6">
-                    <span className="text-[10px] uppercase tracking-[0.3em] opacity-60 font-bold block">Selected Work</span>
+                    <span className="text-[10px] uppercase tracking-[0.3em] opacity-60 font-bold block">{tr(UI.featured.eyebrow)}</span>
                     <h2 className="font-display text-5xl md:text-7xl lg:text-8xl uppercase tracking-tighter leading-[0.85] max-w-4xl">
-                        Featured <br />
-                        <span className="text-black/30 dark:text-white/30">Case Studies.</span>
+                        {tr(UI.featured.title1)} <br />
+                        <span className="text-black/30 dark:text-white/30">{tr(UI.featured.title2)}</span>
                     </h2>
                 </div>
                 
@@ -80,14 +81,14 @@ const Work: React.FC<WorkProps> = ({ onOpenProject, onNavigate }) => {
                     <button 
                         onClick={() => scroll('left')}
                         className="w-14 h-14 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all group"
-                        aria-label="Previous Project"
+                        aria-label={tr(UI.featured.prev)}
                     >
                         <Icon name="arrow-left" className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
                     </button>
                     <button 
                         onClick={() => scroll('right')}
                         className="w-14 h-14 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all group"
-                        aria-label="Next Project"
+                        aria-label={tr(UI.featured.nextAria)}
                     >
                         <Icon name="arrow-right" className="w-5 h-5 transition-transform group-hover:translate-x-1" />
                     </button>

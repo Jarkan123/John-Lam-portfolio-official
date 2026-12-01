@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Icon from './Icon';
+import { UI, useLang } from '../i18n';
 
 const AnimatedWord: React.FC<{ text: string; baseDelay: number; isHighlighted?: boolean; hasMargin?: boolean; }> = ({ text, baseDelay, isHighlighted = false, hasMargin = true }) => {
     const chars = Array.from(text);
@@ -146,20 +147,8 @@ const Hero: React.FC<HeroProps> = ({ isLoading }) => {
         startTimer();
     };
 
-    const line1 = [
-        { text: 'Crafting', highlight: false },
-        { text: 'digital', highlight: true },
-    ];
-    const line2 = [
-        { text: 'marketing', highlight: true },
-    ];
-    const line3 = [
-        { text: 'solution', highlight: false },
-    ];
-    const line4 = [
-        { text: 'that help', highlight: false },
-        { text: 'brand grow', highlight: true },
-    ];
+    const { lang, tr } = useLang();
+    const [line1, line2, line3, line4] = UI.hero.lines[lang];
 
     let runningDelay = 0.1;
     const charDelay = 0.03;
@@ -169,7 +158,7 @@ const Hero: React.FC<HeroProps> = ({ isLoading }) => {
         <header className="min-h-screen flex flex-col justify-between px-6 md:px-12 pt-32 pb-12 relative overflow-hidden">
             <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-16 lg:gap-8">
                 <div className="w-full lg:w-3/5 text-center lg:text-left">
-                    <h1 key={isLoading ? 'loading' : 'loaded'} className="font-display text-[10.5vw] md:text-[6.5vw] lg:text-[5.5vw] leading-[0.95] tracking-tighter uppercase font-medium select-none text-black dark:text-white z-20">
+                    <h1 key={`${isLoading ? 'loading' : 'loaded'}-${lang}`} className="font-display text-[10.5vw] md:text-[6.5vw] lg:text-[5.5vw] leading-[0.95] tracking-tighter uppercase font-medium select-none text-black dark:text-white z-20">
                         <span className="block mb-2 md:mb-4">
                             {line1.map((word, index) => {
                                 const baseDelay = runningDelay;
@@ -181,14 +170,14 @@ const Hero: React.FC<HeroProps> = ({ isLoading }) => {
                              {line2.map((word, index) => {
                                 const baseDelay = runningDelay;
                                 runningDelay += (word.text.length * charDelay) + wordPause;
-                                return <AnimatedWord key={index} text={word.text} baseDelay={baseDelay} isHighlighted={word.highlight} hasMargin={index < line1.length - 1} />;
+                                return <AnimatedWord key={index} text={word.text} baseDelay={baseDelay} isHighlighted={word.highlight} hasMargin={index < line2.length - 1} />;
                             })}
                         </span>
                         <span className="block mb-2 md:mb-4">
                              {line3.map((word, index) => {
                                 const baseDelay = runningDelay;
                                 runningDelay += (word.text.length * charDelay) + wordPause;
-                                return <AnimatedWord key={index} text={word.text} baseDelay={baseDelay} isHighlighted={word.highlight} hasMargin={index < line2.length - 1} />;
+                                return <AnimatedWord key={index} text={word.text} baseDelay={baseDelay} isHighlighted={word.highlight} hasMargin={index < line3.length - 1} />;
                             })}
                         </span>
                         <span className="block">
@@ -235,17 +224,17 @@ const Hero: React.FC<HeroProps> = ({ isLoading }) => {
             <div className="flex flex-col md:flex-row justify-between gap-8 mt-12 lg:mt-8 items-end relative z-10">
                 <div className="max-w-xs text-center md:text-left mx-auto md:mx-0">
                     <p className="text-sm text-black/70 dark:text-white/70 font-medium leading-relaxed">
-                        For half a decade, I have been helping clients transform their brands into systems that create revenue. If growth matters to you, then you have come to the right place.
+                        {tr(UI.hero.intro)}
                     </p>
                 </div>
                 <div className="flex flex-col gap-3 items-center md:items-end w-full md:w-auto">
-                    <span className="text-[10px] uppercase tracking-widest opacity-60 font-bold">Status</span>
+                    <span className="text-[10px] uppercase tracking-widest opacity-60 font-bold">{tr(UI.hero.status)}</span>
                     <div className="flex items-center gap-3 bg-black/5 dark:bg-white/5 w-fit px-3 py-1.5 rounded-full border border-black/5 dark:border-white/5">
                         <span className="relative flex h-2 w-2">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                         </span>
-                        <span className="uppercase text-[10px] font-bold tracking-wide">Available for Projects</span>
+                        <span className="uppercase text-[10px] font-bold tracking-wide">{tr(UI.hero.available)}</span>
                     </div>
                 </div>
             </div>

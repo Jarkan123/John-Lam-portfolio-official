@@ -1,6 +1,7 @@
 
 import React from 'react';
 import Icon from './Icon';
+import { UI, useLang } from '../i18n';
 
 const MarqueeItem: React.FC<{ text: string }> = ({ text }) => (
     <>
@@ -10,7 +11,8 @@ const MarqueeItem: React.FC<{ text: string }> = ({ text }) => (
 );
 
 const Marquee: React.FC = () => {
-    const items = ["Strategy", "Design", "Development", "Performance"];
+    const { lang } = useLang();
+    const items = UI.marquee[lang];
     return (
         <div className="py-6 border-y border-white/10 overflow-hidden bg-black">
             <div className="animate-marquee whitespace-nowrap flex items-center">

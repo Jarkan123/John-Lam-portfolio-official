@@ -1,21 +1,41 @@
+import type { L } from './i18n';
 
 export interface GalleryImage {
+    imageUrl: string;
+    description: L;
+}
+
+/** What the lightbox shows: one language already picked. */
+export interface LightboxImage {
     imageUrl: string;
     description: string;
 }
 
+export type PortfolioFilter = 'ads' | 'auto' | 'video' | 'web';
+
 export interface Project {
     key: string;
-    title: string;
-    cat: string;
+    title: L;
+    /** Client name shown on the card and in the popup. */
+    client: L;
+    cat: L;
     year: string;
-    desc: string;
-    impactStatement?: string;
-    measuredImpact?: string[];
+    desc: L;
+    impactStatement?: L;
+    measuredImpact?: L[];
     tags: string[];
+    /** Which Portfolio filter the project sits under. */
+    filter: PortfolioFilter;
+    /** The one number the Portfolio card leads with. */
+    headline: { num: string; unit: L };
+    /** Shown in the big "Featured case studies" slider. */
+    featured?: boolean;
     coverImg: string;
-    heroImg: string;
+    /** Photo behind the popup title. Leave empty for slide-based cases: the popup uses a plain header. */
+    heroImg?: string;
     detailImg?: string;
+    /** Vertical (9:16) video shown at the top of the popup. */
+    video?: { src: string; poster?: string };
     liveSiteUrl?: string;
     socialMediaUrl?: string;
     gallery?: GalleryImage[];
